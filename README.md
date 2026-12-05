@@ -128,3 +128,7 @@ Replace the example hosts and paths with your actual values. Use these settings 
 
 See the [five-minute Loom guide](docs/LOOM_DEMO.md) and [publishing checklist](docs/PUBLISHING.md).
 # spotter-assessment
+
+## Render deployment
+
+See [Deploy the backend on Render](docs/RENDER.md) for the Blueprint, synthetic smoke test, and production data settings.

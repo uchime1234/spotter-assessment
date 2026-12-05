@@ -3,3 +3,4 @@ djangorestframework==3.18.3
 requests==2.34.2
 shapely==2.2.0
 filelock==4.3.1
+gunicorn==27.0.1

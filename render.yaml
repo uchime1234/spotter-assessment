@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: spotter-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash scripts/start_render.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.14"
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings_production
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: SPOTTER_DEPLOY_SYNTHETIC
+        value: "1"
+      - key: SPOTTER_TRUST_PROXY_SSL
+        value: "1"
