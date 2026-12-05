@@ -22,3 +22,7 @@ The synthetic example returns `catalog_mode: synthetic`, 620 modeled miles, 12 g
 For an authorized live deployment, switch `SPOTTER_DEPLOY_SYNTHETIC` to `0` and provide `PILOT_CSV`, `PRICE_CSV`, and `OSRM_URL`. CSV paths must refer to files available on the Render instance. Keep private CSVs outside Git and confirm permission before serving any restricted fuel data through a public API.
 
 When the separate React frontend is deployed, configure Vercel to rewrite `/api/:path*` to `https://YOUR-SERVICE.onrender.com/api/:path*`. The existing relative API request can then stay the same.
+
+## Direct frontend requests
+
+The stateless API accepts cross-origin requests from any origin, including the Vercel frontend. CORS applies to `/api/` and leaves credentialed requests disabled. The Vercel rewrite also works and keeps browser API calls same-origin. Set `DJANGO_ALLOWED_HOSTS` to the Render backend hostname, such as `spotter-assessment-wfb6.onrender.com`, without a scheme or path. CORS does not change Django's host validation.
